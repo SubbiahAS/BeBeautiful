@@ -20,9 +20,6 @@ class CollectionPage extends BasePage {
 
             pageContainer: page.locator('.collection-page, .product-listing-page'),
 
-            // filterSection: page.locator(
-            //     '.left-header-column, .filter-container, .collection-filter'
-            // ),
             filterSection: page.locator(
                 '.left-column .filters-container'
             ),

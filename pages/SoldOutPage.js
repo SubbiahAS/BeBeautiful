@@ -1,32 +1,5 @@
 // pages/SoldOutPage.js
 // Page Object Model for Sold-Out / Out-of-Stock product verification on BeBeautiful.
-//
-// ROOT CAUSE FIX (from error log):
-//   The fallback locator 'a:has-text("Dive In")' was resolving to a banner
-//   article link (aria-label="Go to Dive in!") that is OUTSIDE the viewport
-//   and is NOT the BePicks section button.
-//
-// FIXED NAVIGATION STRATEGY:
-//   • Always navigate directly to /shop-by-category (most reliable)
-//   • Only attempt BePicks "Dive In" button with a very specific scoped
-//     locator (.bebe-swiper-container a) to avoid matching banner links
-//   • Never use a generic 'a:has-text("Dive In")' fallback on the homepage
-//
-// DOM confirmed from DevTools screenshot (shop-by-category page):
-//
-//  SOLD-OUT PRODUCT CARD (listing page):
-//    div.product-card.editor-product-card
-//      a.product-card-link[href="/products/..."]
-//      div.addtocart
-//        button.buttonWithBorder.primaryButton.btn-disabled  ← OUT OF STOCK
-//
-//  SOLD-OUT PDP:
-//    div.add-to-cart-button > div.cart-button-wrapper
-//      button.buttonWithBorder.primaryButton.btn-disabled
-//
-//  QUANTITY CONTROLS:
-//    div.update-quantity
-//      span.decrease-quantity / span.quantity / span.increase-quantity
 
 const BasePage = require('./BasePage');
 
@@ -93,14 +66,6 @@ class SoldOutPage extends BasePage {
   // ============================================================
 
   /**
-   * Navigate to the product listing / shop-by-category page.
-   *
-   * Strategy (in priority order):
-   *   1. Scroll to BePicks section → click the scoped "Dive In" button
-   *      (scoped to .bebe-swiper-container to avoid banner links)
-   *   2. If that fails → go directly to /shop-by-category
-   *   3. If that returns a non-product page → try /collections/all
-   *
    * @param {import('./HomePage')} homePage
    * @returns {Promise<string>} URL of the landed listing page
    */
@@ -398,39 +363,6 @@ class SoldOutPage extends BasePage {
 
     await this.page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await this.page.waitForTimeout(1500);
-
-    // const stickyResult = await this.page.evaluate(() => {
-
-    //   const allBtns = Array.from(
-    //     document.querySelectorAll('button.buttonWithBorder.primaryButton')
-    //   );
-
-    //   return allBtns.map(btn => {
-
-    //     const rect      = btn.getBoundingClientRect();
-    //     const classAttr = btn.className || '';
-
-    //     return {
-    //       classAttr,
-    //       disabled: btn.disabled || classAttr.includes('btn-disabled'),
-    //       visible:  rect.width > 0 && rect.height > 0,
-    //       top:      Math.round(rect.top),
-    //       text:     btn.textContent.trim().substring(0, 40),
-    //     };
-    //   });
-
-    // }).catch(() => []);
-
-    // console.log(`   All primaryButton states after scroll: ${JSON.stringify(stickyResult)}`);
-
-    // if (!stickyResult.length) {
-    //   return { found: false, disabled: false, hidden: true };
-    // }
-
-    // // Prefer buttons in the lower portion of the viewport (sticky area > 400px from top)
-    // const target =
-    //   stickyResult.find(b => b.top > 400) ||
-    //   stickyResult[stickyResult.length - 1];
 
     const stickyResult = await this.page.evaluate(() => {
 

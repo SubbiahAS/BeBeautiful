@@ -28,15 +28,6 @@ class LoginPage extends BasePage {
     this.googleLoginBtn = page.locator('button:has-text("Google"), [aria-label="Google"]');
     this.facebookLoginBtn = page.locator('button:has-text("Facebook"), [aria-label="Facebook"]');
     this.createAccountLink = page.locator('a:has-text("Create a new account"), a:has-text("Create Account"), a:has-text("Sign Up")');
-    //     this.createAccountLink = page.locator(`
-    //   a:has-text("Create a new account"),
-    //   a:has-text("Create Account"),
-    //   a:has-text("Sign Up"),
-    //   button:has-text("Sign Up"),
-    //   button:has-text("Signup"),
-    //   [href*="register"],
-    //   [href*="signup"]
-    // `);
     this.otpInput = page.locator('input[placeholder*="OTP"], input[name="otp"]');
 
     // ── Profile icon fallback selectors ───────────────────────
@@ -78,8 +69,6 @@ class LoginPage extends BasePage {
       await stabilizePage(this.page);
       await handleCookieBanner(this.page);
 
-      // await this.page.locator('button.profile').waitFor({ state: 'visible', timeout: 10000 });
-
       const profileBtn = await findFirst(this.page, this.profileIconSelectors);
       if (profileBtn) {
         await profileBtn.scrollIntoViewIfNeeded().catch(() => { });
@@ -90,8 +79,6 @@ class LoginPage extends BasePage {
           this.mobileInput.waitFor({ state: 'visible', timeout: 10000 }),
         ]).catch(() => { });
 
-        // const loginVisible = await isVisible(this.page, 'input[type="tel"]', 8000);
-        // if (loginVisible) return true;
         const loginVisible =
           await Promise.race([
             isVisible(this.page, 'input[type="tel"]', 8000),
@@ -107,11 +94,6 @@ class LoginPage extends BasePage {
           return true;
         }
       }
-
-      // if (!profileBtn) {
-      //   console.log('❌ Profile/Login button not found');
-      //   return false;
-      // }
 
       console.log('⚠️ Homepage login flow failed, trying /login directly');
     } catch (err) {

@@ -1,35 +1,5 @@
 // pages/StickyCTAPage.js
 // Page Object Model for Sticky CTA Bar verification on BeBeautiful PDP.
-//
-// DOM confirmed from DevTools screenshot:
-//
-//  STICKY BAR WRAPPER:
-//    div.product-scroll-view-wrapper
-//      div.product-scroll-view                     ← the whole sticky bar
-//        div.product-scroll-view-detail
-//          img[alt="productImage"]                 ← product image
-//          div.product-category-title
-//            p.product-category                   ← brand name (e.g. "Lakme")
-//            p.product-title                      ← product name
-//          div.product-price
-//            div.product-price
-//              p.product-actualPrice              ← original / strike price
-//              p.product-discontPrice             ← discounted price  (₹424)
-//              p.discount-percentage              ← "-15% off"
-//        div.add-to-cart
-//          div.update-quantity
-//            span.white-minus                     ← "−"
-//            span.white-text                      ← "01"  (current qty)
-//            span.white-plus                      ← "+"
-//          div.add-to-cart-button
-//            div.cart-button-wrapper
-//              button.buttonWithBorder.primaryButton  ← "Add to Cart ›"
-//            div.cart-button-wrapper.alsoAvailableOn  ← "Also available on ›"
-//
-//  SUCCESS POPUP (after clicking Add to Cart):
-//    div.popup-message-cart[aria-live="polite"]
-//      span  → "Product added to cart"
-//      button.popup-link  → "Go to cart"
 
 const BasePage = require('./BasePage');
 
@@ -44,15 +14,10 @@ class StickyCTAPage extends BasePage {
         this.stickyWrapper = page.locator('.product-scroll-view-wrapper');
 
         // ── STICKY BAR — main container ──────────────────────────
-        // this.stickyBar = page.locator('.product-scroll-view');
         this.stickyBar = page.locator('.product-scroll-view');
 
         // ── STICKY BAR — product image ────────────────────────────
-        // img inside div.product-scroll-view-detail
-        // this.stickyProductImage = page.locator(
-        //     '.product-scroll-view .product-scroll-view-detail img[alt="productImage"], ' +
-        //     '.product-scroll-view .product-scroll-view-detail img'
-        // ).first();
+
         this.stickyProductImage =
             this.stickyBar.locator('img[alt="productImage"]');
 
@@ -64,9 +29,7 @@ class StickyCTAPage extends BasePage {
 
         // ── STICKY BAR — product title ────────────────────────────
         // p.product-title inside div.product-category-title
-        // this.stickyProductName = page.locator(
-        //     '.product-scroll-view .product-category-title p.product-title'
-        // ).first();
+
         this.stickyProductName =
             this.stickyBar.locator('.product-title');
 
@@ -82,42 +45,19 @@ class StickyCTAPage extends BasePage {
         ).first();
 
         // Discounted / final price  e.g. ₹424
-        // this.stickyDiscountPrice = page.locator(
-        //     '.product-scroll-view .product-price p.product-discontPrice'
-        // ).first();
+
         this.stickyDiscountPrice =
             this.stickyBar.locator('.product-discontPrice');
 
 
         // Discount percentage badge  e.g. "-15% off"
-        // this.stickyDiscountPercent = page.locator(
-        //     '.product-scroll-view .product-price p.discount-percentage'
-        // ).first();
+
         this.stickyDiscountPercent =
             this.stickyBar.locator('.discount-percentage');
 
         // ── STICKY BAR — quantity controls ───────────────────────
         // div.update-quantity inside the sticky bar
-        // this.stickyQty = {
-
-        //     wrapper: page.locator('.product-scroll-view .update-quantity').first(),
-
-        //     // "−" span
-        //     decrease: page.locator(
-        //         '.product-scroll-view .update-quantity span.white-minus'
-        //     ).first(),
-
-        //     // current qty text  e.g. "01"
-        //     value: page.locator(
-        //         '.product-scroll-view .update-quantity span.white-text'
-        //     ).first(),
-
-        //     // "+" span
-        //     increase: page.locator(
-        //         '.product-scroll-view .update-quantity span.white-plus'
-        //     ).first(),
-        // };
-
+       
         this.stickyQty = {
             wrapper: this.stickyBar.locator('.update-quantity'),
             decrease: this.stickyBar.locator('.white-minus'),
@@ -127,12 +67,7 @@ class StickyCTAPage extends BasePage {
 
         // ── STICKY BAR — Add to Cart button ──────────────────────
         // button inside div.add-to-cart-button > div.cart-button-wrapper
-        // this.stickyAddToCartBtn = page.locator(
-        //   '.product-scroll-view .add-to-cart-button .cart-button-wrapper button.buttonWithBorder.primaryButton'
-        // ).first();
-        // this.stickyAddToCartBtn = page.locator(
-        //     '.product-scroll-view button:has-text("Add to Cart")'
-        // ).first();
+        
         this.stickyAddToCartBtn =
             this.stickyBar.locator('button:has-text("Add to Cart")');
 
@@ -179,17 +114,6 @@ class StickyCTAPage extends BasePage {
     // ============================================================
 
     /**
-     * Navigates to any available in-stock product that carries a
-     * discount percentage on its PDP.
-     *
-     * Strategy:
-     *  1. Search for a keyword (e.g. "Lakme") to get a list of product hrefs
-     *  2. For each href navigate to the PDP and check:
-     *       a. The static Add-to-Cart button is NOT btn-disabled
-     *       b. A discount-percentage element is visible on the page
-     *  3. Stop at the first qualifying PDP and return its URL
-     *  4. If no qualifying product found from search, try a known URL fallback
-     *
      * @param {import('./HomePage')} homePage
      * @param {string} keyword   search term to find candidate products
      * @returns {Promise<string>} URL of the qualifying PDP
@@ -459,22 +383,7 @@ class StickyCTAPage extends BasePage {
      * Clicks the sticky Add to Cart button and waits for the success popup.
      * @returns {Promise<boolean>} true if popup appeared
      */
-    // async clickStickyAddToCart() {
-
-    //     await this.stickyAddToCartBtn.scrollIntoViewIfNeeded().catch(() => { });
-    //     await this.page.waitForTimeout(300);
-
-    //     await this.stickyAddToCartBtn.click({ force: true });
-
-    //     const popupVisible = await this.popup.container
-    //         .waitFor({ state: 'visible', timeout: 10000 })
-    //         .then(() => true)
-    //         .catch(() => false);
-
-    //     await this.page.waitForTimeout(1000);
-    //     return popupVisible;
-    // }
-
+   
     async clickStickyAddToCart() {
 
         await this.stickyBar.waitFor({

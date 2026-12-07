@@ -84,22 +84,6 @@ class BeautypediaPage extends BasePage {
         // SHARE POPUP
         // ============================================================
 
-        // this.sharePopup = {
-
-        //     container: page.locator(
-        //         '.sharePopup,.share-modal,.share-dialog'
-        //     ),
-
-        //     closeButton: page.locator(
-        //         '.sharePopup .close,.share-modal .close'
-        //     ),
-
-        //     socialIcons: page.locator(
-        //         '.sharePopup a,.sharePopup button'
-        //     )
-
-        // };
-
         this.sharePopup = {
 
             // Popup container
@@ -318,16 +302,6 @@ class BeautypediaPage extends BasePage {
     // ============================================================
     // CLICK SHARE
     // ============================================================
-
-    // async clickShareIcon() {
-
-    //     await this.article.shareIcon
-    //         .first()
-    //         .click();
-
-    //     await this.page.waitForTimeout(2000);
-
-    // }
 
     async clickShareIcon() {
 

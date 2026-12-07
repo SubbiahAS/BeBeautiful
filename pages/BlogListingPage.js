@@ -135,11 +135,6 @@ class BlogListingPage extends BasePage {
                 '[class*="next" i]'
             );
 
-        // this.carouselPrev =
-        //     page.locator(
-        //         '.swiper-button-prev, .carousel-prev'
-        //     );
-
         this.carouselPrev =
             page.locator(
                 '.swiper-button-prev, ' +
@@ -179,12 +174,6 @@ class BlogListingPage extends BasePage {
                 '.articleListingLookingForContent [class*="date" i]'
             );
 
-        // this.sharePopup =
-        //     page.locator(
-        //         '.share-popup, .share-modal, [class*="share-popup" i], ' +
-        //         '[class*="share-modal" i], [role="dialog"][class*="share" i]'
-        //     );
-
         this.sharePopup =
             page.locator(
                 '.share-popup, .share-modal, [class*="share-popup" i], ' +
@@ -218,44 +207,11 @@ class BlogListingPage extends BasePage {
             );
 
         // ── People Looking For Like / Share ───────────────────────
-        // this.peopleLookingLikeButton =
-        //   page.locator(
-        //     '.articleListingLookingFor .like-button, ' +
-        //     '.articleListingLookingFor [aria-label="Like"], ' +
-        //     '.articleListingLookingFor .article-like, ' +
-        //     '.articleListingLookingFor [class*="like"]'
-        //   );
-
-        // this.peopleLookingLikeButton =
-        //     page.locator(
-        //         '.articleListingLookingFor .like-button, ' +
-        //         '.articleListingLookingFor [aria-label="Like"], ' +
-        //         '.articleListingLookingFor .article-like, ' +
-        //         '.articleListingLookingFor [class*="like" i], ' +
-        //         '.like-button, [aria-label="Like"], .article-like, [class*="like" i]'
-        //     );
 
         this.peopleLookingLikeButton =
             this.page.locator(
                 '.like-button, [aria-label="Like"], .article-like, .iconHeart, .iconLike, [aria-label*="like" i], [class*="like" i]'
             );
-
-        // this.peopleLookingShareButton =
-        //     page.locator(
-        //         '.articleListingLookingFor .share-button, ' +
-        //         '.articleListingLookingFor [aria-label="Share"], ' +
-        //         '.articleListingLookingFor .article-share, ' +
-        //         '.articleListingLookingFor [class*="share"]'
-        //     );
-
-        // this.peopleLookingShareButton =
-        //     page.locator(
-        //         '.articleListingLookingFor .share-button, ' +
-        //         '.articleListingLookingFor [aria-label="Share"], ' +
-        //         '.articleListingLookingFor .article-share, ' +
-        //         '.articleListingLookingFor [class*="share" i], ' +
-        //         '.share-button, [aria-label="Share"], .article-share, [class*="share" i]'
-        //     );
 
         this.peopleLookingShareButton =
             this.page.locator(
@@ -706,23 +662,6 @@ class BlogListingPage extends BasePage {
     /**
      * Verify Like option in People are looking for section.
      */
-    // async isPeopleLookingLikeVisible() {
-    //     const count =
-    //         await this.peopleLookingLikeButton.count();
-
-    //     for (let i = 0; i < count; i++) {
-    //         if (
-    //             await this.peopleLookingLikeButton
-    //                 .nth(i)
-    //                 .isVisible()
-    //                 .catch(() => false)
-    //         ) {
-    //             return true;
-    //         }
-    //     }
-
-    //     return false;
-    // }
 
     async isPeopleLookingLikeVisible() {
         return await this.peopleLookingLikeButton
@@ -734,23 +673,6 @@ class BlogListingPage extends BasePage {
     /**
      * Verify Share option in People are looking for section.
      */
-    // async isPeopleLookingShareVisible() {
-    //     const count =
-    //         await this.peopleLookingShareButton.count();
-
-    //     for (let i = 0; i < count; i++) {
-    //         if (
-    //             await this.peopleLookingShareButton
-    //                 .nth(i)
-    //                 .isVisible()
-    //                 .catch(() => false)
-    //         ) {
-    //             return true;
-    //         }
-    //     }
-
-    //     return false;
-    // }
 
     async isPeopleLookingShareVisible() {
         return await this.peopleLookingShareButton
@@ -848,90 +770,6 @@ class BlogListingPage extends BasePage {
 
         await this.page.waitForTimeout(1000);
     }
-
-    // async verifyPeopleLookingCardAttributes(index) {
-
-    //     const card =
-    //         this.peopleLookingCards.nth(index);
-
-    //     await card.scrollIntoViewIfNeeded().catch(() => { });
-
-    //     const image =
-    //         card.locator('img').first();
-
-    //     const imageVisible =
-    //         await image.isVisible().catch(() => false);
-
-    //     const title =
-    //         this.peopleLookingTitles.nth(index);
-
-    //     const titleVisible =
-    //         await title.isVisible().catch(() => false);
-
-    //     const titleText =
-    //         titleVisible
-    //             ? (await title.textContent().catch(() => '') || '').trim()
-    //             : '';
-
-    //     const author =
-    //         this.peopleLookingAuthors.nth(index);
-
-    //     const authorVisible =
-    //         await author.isVisible().catch(() => false);
-
-    //     const authorText =
-    //         authorVisible
-    //             ? (await author.textContent().catch(() => '') || '').trim()
-    //             : '';
-
-    //     const readTime =
-    //         this.peopleLookingReadTimes.nth(index);
-
-    //     const readTimeVisible =
-    //         await readTime.isVisible().catch(() => false);
-
-    //     const readTimeText =
-    //         readTimeVisible
-    //             ? (await readTime.textContent().catch(() => '') || '').trim()
-    //             : '';
-
-    //     const date =
-    //         this.peopleLookingDates.nth(index);
-
-    //     const dateVisible =
-    //         await date.isVisible().catch(() => false);
-
-    //     const dateText =
-    //         dateVisible
-    //             ? (await date.textContent().catch(() => '') || '').trim()
-    //             : '';
-
-    //     const likeVisible =
-    //         await this.peopleLookingLikeButton
-    //             .nth(index)
-    //             .isVisible()
-    //             .catch(() => false);
-
-    //     const shareVisible =
-    //         await this.peopleLookingShareButton
-    //             .nth(index)
-    //             .isVisible()
-    //             .catch(() => false);
-
-    //     return {
-    //         imageVisible,
-    //         titleVisible,
-    //         titleText,
-    //         authorVisible,
-    //         authorText,
-    //         readTimeVisible,
-    //         readTimeText,
-    //         dateVisible,
-    //         dateText,
-    //         likeVisible,
-    //         shareVisible,
-    //     };
-    // }
 
     async verifyPeopleLookingCardAttributes(index) {
 
@@ -1276,37 +1114,6 @@ class BlogListingPage extends BasePage {
         };
     }
 
-    // async clickPeopleLookingLike(index = 0) {
-
-    //     const likeBtn =
-    //         this.peopleLookingLikeButton.nth(index);
-
-    //     await likeBtn.scrollIntoViewIfNeeded().catch(() => { });
-
-    //     const initialClass =
-    //         await likeBtn.getAttribute('class').catch(() => null);
-
-    //     await likeBtn.click({ force: true, timeout: 10000 });
-
-    //     await this.page.waitForTimeout(1000);
-
-    //     const loginPrompted =
-    //         (await this.loginModal.first().isVisible().catch(() => false)) ||
-    //         this.page.url().includes('/login') ||
-    //         this.page.url().includes('/account');
-
-    //     if (loginPrompted) {
-    //         return { result: 'login_prompted' };
-    //     }
-
-    //     const newClass =
-    //         await likeBtn.getAttribute('class').catch(() => null);
-
-    //     return {
-    //         result: newClass !== initialClass ? 'toggled' : 'no_change',
-    //     };
-    // }
-
     async clickPeopleLookingLike(index = 0) {
 
         const card =
@@ -1346,23 +1153,6 @@ class BlogListingPage extends BasePage {
             result: newClass !== initialClass ? 'toggled' : 'no_change',
         };
     }
-
-    // async clickPeopleLookingShare(index = 0) {
-
-    //     const shareBtn =
-    //         this.peopleLookingShareButton.nth(index);
-
-    //     await shareBtn.scrollIntoViewIfNeeded().catch(() => { });
-
-    //     await shareBtn.click({ force: true, timeout: 10000 });
-
-    //     await this.page.waitForTimeout(1000);
-
-    //     const popupVisible =
-    //         await this.sharePopup.first().isVisible().catch(() => false);
-
-    //     return { popupVisible };
-    // }
 
     async clickPeopleLookingShare(index = 0) {
 
@@ -1721,17 +1511,6 @@ class BlogListingPage extends BasePage {
         return true;
     }
 
-    // ============================================================
-    // FILE: pages/BlogListingPage.js
-    // Root cause: peopleLookingCards is scoped to the <a> anchor
-    // itself ('.articleListingLookingForContent a'), but author
-    // metadata is rendered as a SIBLING of that anchor inside a
-    // wrapper container, not as a descendant of it — so no selector
-    // inside card.locator(...) can ever find it. Walk up to the
-    // anchor's ancestor container and search there instead.
-    // ============================================================
-
-    // ── Add this helper method to the class ──
     async findInCardOrAncestors(card, selector, maxLevels = 4) {
 
         let scope = card;

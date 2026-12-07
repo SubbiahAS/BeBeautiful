@@ -1945,14 +1945,6 @@ class HomePage extends BasePage {
 
   }
 
-  /**
-   * ✅ FIXED: this site's trackers stall the "networkidle" lifecycle event
-   * indefinitely (per known BeBeautiful debugging pattern), which was
-   * hanging here until the full test timeout. Only wait for
-   * "domcontentloaded" (bounded, non-throwing), then rely on the
-   * expect(page).toHaveURL(...) poll below — which has its own timeout —
-   * to confirm the redirect actually completed.
-   */
   async verifyDiveInNavigation(expectedPath) {
     await this.articleSection.diveInButton.scrollIntoViewIfNeeded();
 

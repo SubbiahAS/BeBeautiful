@@ -91,15 +91,6 @@ class CartPage extends BasePage {
         await this.page.waitForLoadState('networkidle');
         await this.closeLoginPopupIfPresent();
 
-        // const diveInExists = await this.page.evaluate(() => {
-        //     return !!(
-        //         document.querySelector(
-        //             '.bebe-button a.buttonWithBorder.primaryButton[href*="shop-by-category"]'
-        //         ) ||
-        //         document.querySelector('.bebe-button a.buttonWithBorder.primaryButton')
-        //     );
-        // });
-
         const diveInBtn = homePage.bePicks.letsDiveInButton;
 
         const diveInExists = await diveInBtn.isVisible().catch(() => false);

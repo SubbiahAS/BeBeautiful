@@ -191,56 +191,6 @@ class ProductPage extends BasePage {
     return isNaN(num) ? 0 : num;
   }
 
-  // async getCartItemQuantity(index = 0) {
-  //   const count = await this.cartSidebar.itemCards.count().catch(() => 0);
-  //   if (count === 0 || index >= count) return 0;
-
-  //   const card = this.cartSidebar.itemCards.nth(index);
-
-  //   // Try several likely selectors, scoped to THIS card only
-  //   const selectors = [
-  //     '.productQuantity .quantity p',
-  //     '.productQuantity .quantity',
-  //     '.productQuantity input',
-  //     '.quantity p',
-  //     '.quantity input',
-  //     '.quantity',
-  //     '[class*="quantity"] p',
-  //     '[class*="Quantity"] p',
-  //     '[class*="quantity"] input',
-  //     '[class*="quantity"]',
-  //   ];
-
-  //   for (const sel of selectors) {
-  //     const loc = card.locator(sel).first();
-  //     const visible = await loc.isVisible({ timeout: 2000 }).catch(() => false);
-  //     if (!visible) continue;
-
-  //     const tagName = await loc.evaluate(el => el.tagName.toLowerCase()).catch(() => '');
-  //     let raw = '';
-
-  //     if (tagName === 'input') {
-  //       raw = await loc.inputValue().catch(() => '');
-  //     } else {
-  //       raw = ((await loc.textContent().catch(() => '')) || '');
-  //     }
-
-  //     const match = raw.match(/\d+/);
-  //     if (match) {
-  //       const num = parseInt(match[0], 10);
-  //       if (!isNaN(num) && num > 0) {
-  //         console.log(`   Cart quantity found via "${sel}": raw="${raw.trim()}" → ${num}`);
-  //         return num;
-  //       }
-  //     }
-  //   }
-
-  //   // Nothing matched — dump the card HTML so the real selector can be identified
-  //   const html = await card.innerHTML().catch(() => 'N/A');
-  //   console.log(`   ⚠️ Could not determine cart quantity for item index ${index}. Card HTML:\n${html.substring(0, 1500)}`);
-  //   return 0;
-  // }
-
   async getCartItemCount() {
     return await this.cartSidebar.itemCards.count().catch(() => 0);
   }
@@ -360,10 +310,6 @@ class ProductPage extends BasePage {
 
     const btn = this.alsoAvailableOn.button.first();
 
-    // ✅ FIX: scope specifically to the Shopalyst retailer drawer (by its
-    // known heading text) instead of any ".MuiDrawer-paper" on the page —
-    // avoids false negatives if the site has other MUI drawers (cart, nav,
-    // filters) present in the DOM.
     const drawer = this.page
       .locator('.MuiDrawer-paper')
       .filter({ hasText: /Buy now from your favourite retailers/i });
@@ -378,10 +324,6 @@ class ProductPage extends BasePage {
 
     await btn.click({ force: true });
 
-    // ✅ FIX: single generous wait, no retry-click. Re-clicking a toggle
-    // button while the drawer is still animating in can close it right
-    // back — which is the most likely explanation for "it opened on screen
-    // but the test still failed."
     const drawerAppeared = await drawer
       .first()
       .waitFor({ state: 'visible', timeout: 20000 })
@@ -405,9 +347,7 @@ class ProductPage extends BasePage {
       return true;
     }
 
-    // ✅ Fallback: if the heading text match is too strict (whitespace,
-    // casing, i18n), fall back to detecting the "Buy Now" buttons directly,
-    // since ER2/ER3 depend on those anyway.
+
     const buyNowFallback = this.page.locator('.MuiDrawer-paper button:has-text("Buy Now")');
     const fallbackVisible = await buyNowFallback.first().isVisible({ timeout: 5000 }).catch(() => false);
 
@@ -573,21 +513,6 @@ class ProductPage extends BasePage {
     const { page: wp, type } = await this.getWidgetPage();
 
     if (type === 'new-tab') {
-
-      // Shopalyst widget back arrow selectors
-      // const backSelectors = [
-
-      //   'svg:first-of-type',
-
-      //   'div:has(svg)',
-
-      //   '[role="button"] svg',
-
-      //   'text=←',
-
-      //   '.c0218'
-
-      // ];
 
       const backSelectors = [
         'button[aria-label="More"]',   // ✅ confirmed actual back-arrow button from DOM
@@ -964,53 +889,6 @@ class ProductPage extends BasePage {
   /**
    * ER8 — "Buy Now from Your Favourite Retailers" section displayed.
    */
-  // async verifyBuyNowRetailersSectionVisible() {
-
-  //   const { page: wp } = await this.getWidgetPage();
-
-  //   // Section heading
-  //   const headingSelectors = [
-  //     '*:has-text("Buy Now from Your Favourite Retailers")',
-  //     '*:has-text("Buy Now")',
-  //     '*:has-text("Retailers")',
-  //     'h1, h2, h3, h4',
-  //   ];
-
-  //   let sectionVisible = false;
-  //   for (const sel of headingSelectors) {
-  //     const loc = wp.locator(sel).first();
-  //     const vis = await loc.isVisible({ timeout: 2000 }).catch(() => false);
-  //     if (vis) {
-  //       const text = ((await loc.textContent().catch(() => '')) || '').trim();
-  //       if (text.length > 3) {
-  //         sectionVisible = true;
-  //         console.log(`   Buy Now section heading found via "${sel}": "${text.substring(0, 60)}"`);
-  //         break;
-  //       }
-  //     }
-  //   }
-
-  //   // Count BUY NOW buttons
-  //   const buyNowSelectors = [
-  //     'button:has-text("BUY NOW")',
-  //     'button:has-text("Buy Now")',
-  //     'a:has-text("BUY NOW")',
-  //     '[class*="buy-now"]',
-  //     '[class*="buyNow"]',
-  //   ];
-
-  //   let buyNowButtonCount = 0;
-  //   for (const sel of buyNowSelectors) {
-  //     const count = await wp.locator(sel).count().catch(() => 0);
-  //     if (count > 0) {
-  //       buyNowButtonCount = count;
-  //       console.log(`   BUY NOW buttons found via "${sel}": ${count}`);
-  //       break;
-  //     }
-  //   }
-
-  //   return { sectionVisible, buyNowButtonCount };
-  // }
 
   async verifyBuyNowRetailersSectionVisible() {
 

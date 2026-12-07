@@ -50,12 +50,6 @@ class SignupPage extends BasePage {
     );
 
     // ── Input & Buttons ───────────────────────────────────────
-    // this.mobileInput = page.locator(
-    //   'input[type="tel"], ' +
-    //   'input[placeholder*="Mobile"], ' +
-    //   'input[placeholder*="mobile"], ' +
-    //   'input[name="mobile"]'
-    // );
 
     this.mobileInput = page.locator(
       'input[type="tel"], ' +
@@ -64,28 +58,8 @@ class SignupPage extends BasePage {
       'input[name="mobile"]'
     );
 
-    // this.signupBtn = page.locator(
-    //   'button:has-text("Sign-up"), ' +
-    //   'button:has-text("Sign Up"), ' +
-    //   'button:has-text("Signup"), ' +
-    //   'button:has-text("SIGN UP")'
-    // );
-
     // ── Signup button ─────────────────────────────────────────────
-    // this.signupBtn = page.locator(
-    //   [
-    //     'button:has-text("Sign Up")',
-    //     'button:has-text("Sign-up")',
-    //     'button:has-text("Signup")',
-    //     'button:has-text("SIGN UP")',
-    //     'button[type="submit"]',
-    //     'input[type="submit"]',
-    //     'a:has-text("Sign Up")',
-    //     'a:has-text("Sign-up")',
-    //     'a:has-text("Signup")'
-    //   ].join(', ')
-    // );
-
+   
     this.signupBtn = page.locator(
       [
         'button:has-text("Sign Up")',
